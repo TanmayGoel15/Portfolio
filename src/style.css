@@ -1,0 +1,301 @@
+/* Sharp Hexagon Cyberpunk Overhaul */
+html {
+  --imp-text-color: #4ade80; /* Bright Neon Green */
+  --bg-color: transparent;
+  --bg-dark: #060910;
+  --text-dark: #ffffff;
+  --text-muted: #94a3b8;
+  --border-neon: #4ade80; 
+  --panel-bg: rgba(15, 23, 42, 0.8); /* Slate / Navy panel */
+  --shadow-none: none;
+}
+
+.purple {
+  color: var(--imp-text-color) !important;
+  font-weight: 900;
+  text-shadow: none;
+}
+
+button:focus { box-shadow: none !important; }
+
+/* Preloader */
+#preloader {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 999999;
+  background-color: var(--bg-dark);
+  background-image: url(./Assets/pre.svg); background-repeat: no-repeat; background-position: center;
+}
+#preloader-none { opacity: 0; }
+#no-scroll { overflow: hidden; height: 100vh; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--bg-dark); }
+::-webkit-scrollbar-thumb { background: #334155; border-radius: 0; }
+::-webkit-scrollbar-thumb:hover { background: var(--imp-text-color); }
+
+/* Layout framework */
+.App { min-height: 100vh; display: flex; flex-direction: column; background: transparent; color: var(--text-dark); }
+.fixed-footer { width: 100vw; z-index: 999; background: var(--bg-dark); margin-top: auto; position: static; }
+
+/* Navbar */
+.sticky {
+  background: var(--bg-dark) !important;
+  border-bottom: 2px solid #1e293b !important;
+  transition: all 0.3s ease !important;
+}
+.navbar {
+  position: fixed !important; padding: 1rem 3rem !important; font-size: 1.1rem !important; transition: all 0.3s ease !important;
+  z-index: 1000 !important; width: 100%; background: transparent !important;
+}
+.navbar-brand { color: var(--text-dark) !important; font-weight: 900 !important; letter-spacing: 2px; font-size: 1.5rem !important; text-transform: uppercase; }
+/* Replace logo if possible via CSS (simulating the ZYAN slashes) */
+.navbar-brand::before {
+  content: "///"; color: var(--imp-text-color); margin-right: 10px; display: inline-block; transform: skewX(-15deg);
+}
+
+.logo { display: none !important; /* Hide standard logo image if it ruins the ZYAN aesthetic text */ }
+.navbar-nav .nav-link {
+  color: var(--text-dark) !important; padding: 0.8rem 1.5rem !important; transition: color 0.2s ease;
+  font-weight: 600; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 1px;
+}
+.navbar-nav .nav-link:hover { color: var(--imp-text-color) !important; }
+.navbar-nav .nav-item { position: relative; margin-left: 10px; }
+
+/* Sharp block underline hover effect */
+.navbar-nav .nav-item a::after {
+  content: ""; display: block; position: absolute; height: 4px; width: 0;
+  background: var(--imp-text-color); bottom: 0px; left: 1.5rem; /* Align under text padding */
+  transition: width 0.3s ease;
+}
+.navbar-nav .nav-item a:hover::after { width: calc(100% - 3rem); }
+
+/* Mobile nav adjustments */
+@media (max-width: 767px) {
+  .navbar { padding: 1rem 1.5rem !important; background: var(--bg-dark) !important; border-bottom: 2px solid #1e293b; }
+  .navbar-nav .nav-item { margin-left: 0; }
+  .navbar-nav .nav-item a::after { display: none !important; }
+}
+/* Toggler */
+.navbar-toggler { border: none !important; padding: 0.5rem !important; background: var(--imp-text-color) !important; border-radius: 0 !important; }
+.navbar-toggler span { background-color: #000 !important; height: 3px !important; width: 25px !important; margin: 4px 0 !important; transition: all 0.3s ease !important; display: block !important; }
+
+/* Hide old particles entirely */
+#tsparticles { display: none !important; }
+
+/* Sections general */
+.home-section, .project-section, .about-section, .resume-section, .home-about-section {
+  position: relative; padding: 100px 0 50px; background-color: transparent !important; background-image: none !important; color: var(--text-dark);
+}
+.home-section { padding-top: 200px !important; }
+
+.home-content { padding: 5rem 0 2rem !important; text-align: left; position: relative; z-index: 10; }
+
+/* Remove previous background blobs */
+.home-content::before { display: none !important; }
+
+.heading { font-size: 3.5em !important; font-weight: 800; margin-bottom: 0.2rem; color: var(--text-dark); text-transform: uppercase; letter-spacing: 2px; line-height: 1.1; }
+.heading-name { font-size: 4em !important; font-weight: 900; margin-bottom: 1.5rem; color: var(--text-dark); text-transform: uppercase; display: inline-block; padding-left: 0 !important; }
+.main-name { color: var(--imp-text-color); font-weight: 900; letter-spacing: 2px; }
+
+.Typewriter__wrapper { font-size: 3.5em !important; color: #fff !important; font-weight: 900 !important; text-transform: uppercase; letter-spacing: 1px; }
+.Typewriter__cursor { font-size: 3.5em !important; color: var(--imp-text-color) !important; }
+@media (max-width: 767px) {
+  .Typewriter__wrapper { font-size: 2em !important; }
+  .heading { font-size: 2.2em !important; padding-left: 15px !important; }
+  .heading-name { font-size: 2.5em !important; padding-left: 15px !important; }
+}
+
+/* Waving Hand */
+.wave { display: none !important; /* The reference is serious/sharp, no waving hand */ }
+
+/* Hexagon Avatar Geometry */
+.myAvtar { display: flex; justify-content: center; align-items: center; padding-top: 2em; position: relative; width: 100%; max-width: 500px; margin: 0 auto; min-height: 500px; }
+.myAvtar::after, .myAvtar::before { display: none !important; } /* clear old glows */
+
+/* The actual image inside the bracket */
+.myAvtar img { 
+  width: 350px !important; 
+  height: 400px !important; 
+  object-fit: cover; 
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  border-radius: 0; box-shadow: none; padding: 0; border: none; background: transparent; 
+  position: relative; z-index: 2;
+}
+
+/* Creating the disconnected green hexagon brackets matching the image */
+.myAvtar::before {
+  content: ''; position: absolute; z-index: 1;
+  width: 410px; height: 460px;
+  background: var(--imp-text-color);
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%, 50% 0%, 50% 2%, 2% 26%, 2% 74%, 50% 98%, 98% 74%, 98% 26%, 50% 2%, 50% 0%);
+  /* We then split it by combining an overlay to break the lines */
+}
+
+/* Black block to cut out the sides of the green hexagon to mimic the ZYAN brackets */
+.myAvtar::after {
+  content: ''; position: absolute; z-index: 2;
+  width: 450px; height: 200px; /* Covers the middle vertical height */
+  background: transparent;
+  border-left: 10px solid #060910; /* Match background cut color approx */
+  border-right: 10px solid #02060b; 
+  top: 50%; transform: translateY(-50%); pointer-events: none;
+}
+@media (max-width: 767px) {
+  .myAvtar img { width: 250px !important; height: 280px !important; }
+  .myAvtar::before { width: 280px; height: 320px; }
+  .myAvtar::after { width: 300px; height: 140px; }
+  .myAvtar { min-height: 350px; }
+}
+
+/* Home About */
+.home-about-description { color: var(--text-dark); padding-top: 40px; }
+.home-about-body { font-size: 1.1em; line-height: 1.8; color: var(--text-muted); text-align: left; font-weight: 400; max-width: 600px; padding-top: 20px; }
+.home-about-social { text-align: left; margin-top: 50px; }
+.home-about-social h1 { font-weight: 800; font-size: 2em; margin-bottom: 20px; color: var(--text-dark); text-transform: uppercase; }
+.home-social-icons {
+  display: inline-flex !important; justify-content: center; align-items: center;
+  width: 45px !important; height: 45px !important; font-size: 1.2em !important;
+  background: #1e293b !important; border: none;
+  border-radius: 0 !important; color: #fff !important; transition: all 0.2s ease !important;
+}
+.home-social-icons:hover {
+  background: var(--imp-text-color) !important; color: #000 !important; transform: none !important; 
+}
+.social-icons { display: inline-block; padding: 0 10px 0 0; }
+.icon-colour { color: var(--text-dark) !important; }
+
+/* Projects & Blog Cards */
+.project-card, .blog-card { padding: 25px 15px !important; }
+.project-card-view, .blog-card-view {
+  background: #0f1521 !important;
+  border: 1px solid #1e293b !important;
+  border-bottom: 4px solid var(--imp-text-color) !important;
+  border-radius: 0 !important;
+  color: var(--text-dark) !important; transition: all 0.3s ease !important;
+  height: 100% !important; overflow: hidden; position: relative;
+  box-shadow: none !important; backdrop-filter: none !important;
+}
+.project-card-view::before { display: none !important; } /* Remove dark neon glow */
+.project-card-view:hover, .blog-card-view:hover {
+  transform: translateY(-5px) !important;
+  border-color: var(--imp-text-color) !important;
+  box-shadow: none !important;
+}
+.card-img-top, .blog-img { padding: 0 !important; border-radius: 0 !important; object-fit: cover !important; transition: 0.4s ease !important; border: none !important; }
+.project-card-view img { height: 260px !important; object-fit: cover !important; width: 100% !important; filter: grayscale(50%); }
+.project-card-view:hover img { filter: grayscale(0%); transform: scale(1.02); }
+
+/* Buttons */
+.btn-primary {
+  background: var(--imp-text-color) !important;
+  border: none !important;
+  color: #000 !important; border-radius: 0 !important; padding: 14px 32px !important;
+  font-weight: 800 !important; transition: all 0.2s ease !important; text-transform: uppercase; letter-spacing: 1px;
+}
+.btn-primary:hover {
+  background: #fff !important; color: #000 !important;
+  transform: none !important; box-shadow: none !important;
+}
+.project-heading { color: var(--text-dark) !important; font-size: 3em !important; font-weight: 900 !important; margin-bottom: 2rem !important; text-align: left; text-transform: uppercase; }
+
+/* About Section */
+.quote-card-view { background: transparent !important; border: none !important; color: var(--text-muted) !important; font-size: 1.1em; line-height: 1.8; }
+.about-activity { list-style: none !important; text-align: left !important; padding-left: 0 !important; }
+.about-activity li { margin-bottom: 12px; display: flex; align-items: center; color: var(--text-muted); font-weight: 500; font-size: 1.05rem; }
+.about-activity li svg { color: var(--imp-text-color); margin-right: 15px; font-size: 1.2rem; filter: none; }
+
+/* Tech Icons */
+.tech-icons {
+  font-size: 4em !important; margin: 15px !important; padding: 25px !important;
+  background: #0f1521 !important;
+  border: 1px solid #1e293b !important;
+  border-radius: 0 !important; color: var(--text-muted) !important;
+  box-shadow: none !important; transition: all 0.2s ease !important;
+  display: flex !important; justify-content: center !important; align-items: center !important;
+  backdrop-filter: none !important; filter: none !important;
+}
+.tech-icons:hover {
+  transform: none !important; border-color: var(--imp-text-color) !important;
+  color: var(--imp-text-color) !important; box-shadow: none !important; filter: none !important; background: #131a29 !important;
+}
+@media (max-width: 767px) { .tech-icons { margin: 10px !important; font-size: 3em !important; padding: 15px !important; } }
+
+/* Resume Section */
+.resume { padding-top: 40px; padding-bottom: 40px; }
+.resume-title { font-size: 2.2em !important; font-weight: 900 !important; margin: 30px 0 !important; color: var(--text-dark); text-transform: uppercase; }
+.resume-item {
+  padding: 0 0 25px 30px; margin-top: -2px; border-left: 2px solid #1e293b; position: relative;
+}
+.resume-item::before {
+  content: ""; position: absolute; width: 14px; height: 14px; border-radius: 0;
+  left: -8px; top: 0; background: var(--imp-text-color); border: none; box-shadow: none;
+}
+.resume-item .resume-title {
+  font-size: 1.1em !important; font-weight: 800; margin-bottom: 12px !important;
+  background: #0f1521; padding: 8px 16px !important; border-radius: 0; display: inline-block;
+  border: 1px solid #1e293b; color: var(--text-dark); text-shadow: none; letter-spacing: 1px;
+}
+.resume-item ul { padding-left: 20px; text-align: left; color: var(--text-muted); line-height: 1.8; font-weight: 400; text-shadow: none; }
+.resume-item ul li { margin-bottom: 8px; list-style: none; position: relative; }
+.resume-item ul li::before { content: "›"; color: var(--imp-text-color); position: absolute; left: -15px; font-weight: bold; font-size: 1.2rem; }
+
+/* Github Buttons */
+.like-item { font-size: 1.1em !important; color: var(--text-dark); }
+.like-btn, .fork-btn-inner {
+  background: #0f1521 !important; border: 1px solid #1e293b !important; backdrop-filter: none !important;
+  padding: 10px 20px !important; border-radius: 0 !important; color: #fff !important; text-shadow: none;
+  transition: all 0.2s ease !important; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  box-shadow: none; font-weight: 700; text-transform: uppercase;
+}
+.like-btn:hover, .fork-btn-inner:hover {
+  background: var(--imp-text-color) !important; border-color: var(--imp-text-color) !important; transform: none !important; color: #000 !important; box-shadow: none !important; text-shadow: none;
+}
+.animate-like { animation: likeAnimation 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+@keyframes likeAnimation { 0% { transform: scale(1.5); } 100% { transform: scale(1); } }
+
+/* Footer */
+.footer { background: var(--bg-dark); border-top: 2px solid #1e293b; padding: 25px 0 !important; backdrop-filter: none; box-shadow: none; }
+.footer h3 { font-size: 1em; color: var(--text-muted) !important; margin: 0 !important; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+.footer-body { display: flex; justify-content: center; align-items: center; }
+.footer-icons { margin: 0 !important; padding: 0 !important; display: flex; gap: 15px; }
+
+@media (max-width: 767px) {
+  .resume-left { padding-right: 15px !important; padding-left: 15px !important; }
+  .resume-right { padding-right: 15px !important; padding-left: 15px !important; }
+  .footer { text-align: center; }
+}
+
+/* Ensure global links are styled if caught */
+.blog-link { color: var(--imp-text-color) !important; text-decoration: none !important; font-weight: 800; text-shadow: none; }
+
+/* Neon Profile Styling */
+.neon-img-container {
+  position: relative;
+  display: inline-block;
+  padding: 8px; /* space for the neon border */
+  border-radius: 20px;
+  background: linear-gradient(45deg, #00ffcc, #06b6d4, #8b5cf6, #ec4899);
+  background-size: 300% 300%;
+  animation: neonFrameGlow 6s ease infinite;
+  box-shadow: 0 0 20px rgba(6, 182, 212, 0.4), 0 0 40px rgba(139, 92, 246, 0.4);
+}
+
+.neon-hero-img {
+  display: block;
+  border-radius: 14px;
+  background-color: #0b1120; /* Inner dark mask to contrast behind the transparent PNG */
+  box-shadow: inset 0 0 20px rgba(0,0,0,0.8);
+  filter: drop-shadow(0px 0px 10px rgba(6, 182, 212, 0.5));
+  transition: all 0.4s ease;
+}
+
+.neon-hero-img:hover {
+  transform: scale(1.02);
+  filter: drop-shadow(0px 0px 20px rgba(0, 255, 204, 0.8));
+}
+
+@keyframes neonFrameGlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}

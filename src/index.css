@@ -1,0 +1,13 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+
+body {
+  margin: 0;
+  font-family: 'Outfit', sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #0d121c; /* Left side slate */
+  background-image: linear-gradient(110deg, #0f1521 65%, #060910 65.1%); /* Hard angled cyberpunk cut */
+  background-attachment: fixed;
+  color: #ffffff;
+  min-height: 100vh;
+}
